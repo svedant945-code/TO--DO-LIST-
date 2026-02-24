@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", Arial, sans-serif;
+        background: linear-gradient(120deg, #6366f1 60%, #e0e7ff 100%);
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .todo-container {
+        width: 350px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(79, 70, 229, 0.15);
+        padding: 32px 28px 24px 28px;
+        box-sizing: border-box;
+      }
+      .todo-container h2 {
+        margin: 0 0 24px;
+        text-align: center;
+        color: #4f46e5;
+        font-size: 2em;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+      .todo-form {
+        display: flex;
+        margin-bottom: 24px;
+        gap: 10px;
+      }
+      .todo-form input[type="text"] {
+        flex: 1;
+        padding: 12px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #f4f4f4;
+        font-size: 1em;
+        color: #333;
+        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.07);
+        outline: none;
+        transition: box-shadow 0.2s;
+      }
+      .todo-form input[type="text"]:focus {
+        box-shadow: 0 0 0 2px #6366f1;
+      }
+      .todo-form button {
+        padding: 12px 18px;
+        border: none;
+        background: linear-gradient(90deg, #6366f1 70%, #4f46e5 100%);
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1em;
+        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.07);
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .todo-form button:hover {
+        background: linear-gradient(90deg, #4f46e5 70%, #6366f1 100%);
+        transform: scale(1.05);
+      }
+      .todo-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .todo-list li {
+        display: flex;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #e5e7eb;
+        transition:
+          background 0.2s,
+          transform 0.2s,
+          opacity 0.25s;
+        animation: slideIn 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .todo-list li:last-child {
+        border-bottom: none;
+      }
+      .todo-list li span {
+        flex: 1;
+        font-size: 1.08em;
+        color: #333;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .todo-list li span.completed {
+        text-decoration: line-through;
+        color: #a5b4fc;
+        opacity: 0.7;
+      }
+      .todo-list button {
+        background: #ef4444;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-size: 0.98em;
+        font-weight: 500;
+        margin-left: 10px;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .todo-list button:hover {
+        background: #dc2626;
+        transform: scale(1.08);
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+      .controls button {
+        background: transparent;
+        border: 1px solid rgba(79, 70, 229, 0.12);
+        color: #4f46e5;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition:
+          background 0.15s,
+          transform 0.08s;
+      }
+      .controls button:hover {
+        background: rgba(79, 70, 229, 0.06);
+        transform: translateY(-1px);
+      }
+      .todo-empty {
+        text-align: center;
+        color: #6b7280;
+        padding: 18px 8px;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(8px) scale(0.995);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+          height: auto;
+        }
+        to {
+          transform: translateX(16px);
+          opacity: 0;
+          height: 0;
+          padding: 0;
+          margin: 0;
+        }
+      }
+      .removing {
+        animation: slideOut 220ms ease forwards;
+      }
+      .todo-meta {
+        font-size: 0.78em;
+        color: #9ca3af;
+        margin-left: 10px;
+      }
+      .todo-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
+      .todo-item .text {
+        flex: 1;
+      }
+      @media (max-width: 500px) {
+        .todo-container {
+          width: 95vw;
+          padding: 18px 6vw 12px 6vw;
+        }
+        .todo-container h2 {
+          font-size: 1.3em;
+        }
+        .todo-form input[type="text"] {
+          font-size: 0.95em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="todo-container">
+      <h2>To-Do List</h2>
+      <form
+        class="todo-form"
+        onsubmit="
+          addTodo();
+          return false;
+        "
+      >
+        <input
+          type="text"
+          id="todoInput"
+          placeholder="Add a new task..."
+          aria-label="New task"
+          required
+        />
+        <button type="submit">Add</button>
+      </form>
+
+      <div class="controls">
+        <button id="clearCompleted">Clear Completed</button>
+        <button id="clearAll">Clear All</button>
+      </div>
+
+      <ul class="todo-list" id="todoList" aria-live="polite">
+        <!-- List items will be added here -->
+      </ul>
+      <div class="todo-empty" id="todoEmpty" hidden>
+        You don't have any tasks yet — add one above.
+      </div>
+    </div>
+
+    <script>
+      // Simple todo app with localStorage persistence and animations
+      const TODO_KEY = "todo_app_v1";
+      let todos = [];
+
+      function saveTodos() {
+        localStorage.setItem(TODO_KEY, JSON.stringify(todos));
+      }
+      function loadTodos() {
+        todos = JSON.parse(localStorage.getItem(TODO_KEY) || "[]");
+      }
+
+      function formatTime(ts) {
+        const d = new Date(ts);
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function renderTodos() {
+        const list = document.getElementById("todoList");
+        const empty = document.getElementById("todoEmpty");
+        list.innerHTML = "";
+        if (!todos.length) {
+          empty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+
+        todos.forEach((todo) => {
+          const li = document.createElement("li");
+          li.dataset.id = todo.id;
+
+          const inner = document.createElement("div");
+          inner.className = "todo-item";
+
+          const span = document.createElement("span");
+          span.className = "text" + (todo.completed ? " completed" : "");
+          span.textContent = todo.text;
+          span.title = "Toggle complete";
+          span.style.userSelect = "none";
+
+          const meta = document.createElement("span");
+          meta.className = "todo-meta";
+          meta.textContent = formatTime(todo.createdAt);
+
+          const editBtn = document.createElement("button");
+          editBtn.textContent = "Edit";
+          editBtn.style.background = "transparent";
+          editBtn.style.border = "1px solid rgba(0,0,0,0.06)";
+          editBtn.onclick = (e) => {
+            e.stopPropagation();
+            const newText = prompt("Edit task", todo.text);
+            if (newText == null) return;
+            const trimmed = newText.trim();
+            if (!trimmed) return alert("Task cannot be empty");
+            todo.text = trimmed;
+            saveTodos();
+            renderTodos();
+          };
+
+          const delBtn = document.createElement("button");
+          delBtn.textContent = "Delete";
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            li.classList.add("removing");
+            li.addEventListener(
+              "animationend",
+              () => {
+                todos = todos.filter((t) => t.id !== todo.id);
+                saveTodos();
+                renderTodos();
+              },
+              { once: true },
+            );
+          };
+
+          span.onclick = () => {
+            todo.completed = !todo.completed;
+            saveTodos();
+            renderTodos();
+          };
+
+          inner.appendChild(span);
+          inner.appendChild(meta);
+          li.appendChild(inner);
+          li.appendChild(editBtn);
+          li.appendChild(delBtn);
+          list.appendChild(li);
+        });
+      }
+
+      function addTodo() {
+        const input = document.getElementById("todoInput");
+        const text = input.value.trim();
+        if (!text) return;
+        const todo = {
+          id: Date.now().toString(36),
+          text,
+          completed: false,
+          createdAt: new Date().toISOString(),
+        };
+        todos.unshift(todo);
+        saveTodos();
+        renderTodos();
+        input.value = "";
+        input.focus();
+      }
+
+      function clearCompleted() {
+        const any = todos.some((t) => t.completed);
+        if (!any) return;
+        todos = todos.filter((t) => !t.completed);
+        saveTodos();
+        renderTodos();
+      }
+
+      function clearAll() {
+        if (!todos.length) return;
+        if (!confirm("Clear all tasks?")) return;
+        todos = [];
+        saveTodos();
+        renderTodos();
+      }
+
+      document
+        .getElementById("clearCompleted")
+        .addEventListener("click", clearCompleted);
+      document.getElementById("clearAll").addEventListener("click", clearAll);
+
+      // initialize
+      loadTodos();
+      renderTodos();
+
+      // keyboard shortcut: Ctrl+Enter to add when focus on input
+      document.getElementById("todoInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          addTodo();
+        }
+      });
+    </script>
+  </body>
+</html>
