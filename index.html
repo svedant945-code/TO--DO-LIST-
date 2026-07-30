@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-card" aria-label="To-Do List App">
+        <header class="card-header">
+          <p class="eyebrow">Stay organized</p>
+          <h1>To-Do List</h1>
+          <p class="subtitle">Add, complete, and manage your daily tasks.</p>
+        </header>
+
+        <form class="todo-form" id="todoForm" novalidate>
+          <div class="form-fields">
+            <div class="input-group">
+              <label for="todoInput" class="sr-only">New task</label>
+              <input
+                type="text"
+                id="todoInput"
+                placeholder="What do you need to do?"
+                autocomplete="off"
+              />
+              <p class="error-message" id="errorMessage" role="alert"></p>
+            </div>
+
+            <div class="deadline-group">
+              <label for="dueDate" class="deadline-label">Deadline</label>
+              <div class="deadline-inputs">
+                <input type="date" id="dueDate" />
+                <input type="time" id="dueTime" aria-label="Deadline time" />
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="addBtn">Add Task</button>
+        </form>
+
+        <ul class="todo-list" id="todoList" aria-label="Task list">
+          <!-- Tasks rendered by JavaScript -->
+        </ul>
+      </section>
+    </main>
+
+    <script defer src="script.js"></script>
+  </body>
+</html>
